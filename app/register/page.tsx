@@ -184,21 +184,15 @@ export default function RegisterPage() {
               subtitle="At least one author per accepted paper must register to include the paper in the proceedings"
             />
             <RegistrationFeeTable rows={earlyBirdFeeRows} />
-            <p className="mt-3 text-xs text-gray-400 text-center sm:text-left">
-              * Note: All registration fees are inclusive of 18% GST.
-            </p>
           </div>
 
           {/* Standard Registration Fees Section */}
           <div className="mb-16">
             <SectionHeading
               title="Standard Registration Fees"
-              subtitle="Revised JHICON-2027 registration fee structure (18% increase over the Early Bird registration fees)"
+              subtitle="Revised JHICON-2027 registration fee structure"
             />
             <RegistrationFeeTable rows={standardFeeRows} />
-            <p className="mt-3 text-xs text-gray-400 text-center sm:text-left">
-              * Note: All registration fees are inclusive of 18% GST.
-            </p>
           </div>
 
           {/* Account Details Section */}
