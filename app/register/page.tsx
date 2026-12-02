@@ -12,7 +12,13 @@ export const metadata: Metadata = {
 // TODO: Replace with actual Google Form URL before going live
 const GOOGLE_FORM_URL = "https://forms.gle/mExaff6wb7spR9EU6";
 
-const feeRows = [
+  type FeeRow = {
+    readonly category: string;
+    readonly india: readonly string[];
+    readonly abroad: readonly string[];
+  };
+
+const earlyBirdFeeRows: readonly FeeRow[] = [
   {
     category: "Author: Students",
     india: ["INR 5500", "INR 6000", "INR 6500", "INR 7000"],
@@ -38,7 +44,35 @@ const feeRows = [
     india: ["INR 2000", "INR 2500", "INR 3000", "INR 3500"],
     abroad: ["USD 75", "USD 100", "USD 125", "USD 175"],
   },
-] as const;
+];
+
+const standardFeeRows: readonly FeeRow[] = [
+  {
+    category: "Author: Students",
+    india: ["INR 6,490", "INR 7,080", "INR 7,670", "INR 8,260"],
+    abroad: ["USD 177.00", "USD 206.50", "USD 236.00", "USD 295.00"],
+  },
+  {
+    category: "Author: Academia",
+    india: ["INR 8,260", "INR 8,850", "INR 9,440", "INR 10,030"],
+    abroad: ["USD 236.00", "USD 265.50", "USD 295.00", "USD 354.00"],
+  },
+  {
+    category: "Author: Industry",
+    india: ["INR 10,030", "INR 10,620", "INR 11,210", "INR 11,800"],
+    abroad: ["USD 295.00", "USD 324.50", "USD 354.00", "USD 413.00"],
+  },
+  {
+    category: "Attendee (Student)",
+    india: ["INR 1,180", "INR 1,770", "INR 2,360", "INR 2,950"],
+    abroad: ["USD 59.00", "USD 88.50", "USD 118.00", "USD 177.00"],
+  },
+  {
+    category: "Attendee (Academia / Industry)",
+    india: ["INR 2,360", "INR 2,950", "INR 3,540", "INR 4,130"],
+    abroad: ["USD 88.50", "USD 118.00", "USD 147.50", "USD 206.50"],
+  },
+];
 
 const indiaColumns = [
   "IEEE\n(Virtual Mode)",
@@ -49,10 +83,72 @@ const indiaColumns = [
 
 const abroadColumns = [
   "IEEE\n(Virtual Mode)",
-  "IEEE\n(Physical)",
+  "IEEE\n(Physical Mode)",
   "Non-IEEE\n(Virtual Mode)",
   "Non-IEEE\n(Physical Mode)",
 ];
+
+function RegistrationFeeTable({ rows }: { rows: readonly FeeRow[] }) {
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-xs">
+      <table className="w-full min-w-[1100px] border-collapse text-sm">
+        <thead>
+          <tr className="bg-primary text-white">
+            <th className="border border-primary-dark/20 px-6 py-4 text-left font-bold text-base" rowSpan={2}>
+              Category
+            </th>
+            <th className="border border-primary-dark/20 px-4 py-4 text-center font-bold text-base" colSpan={4}>
+              Participants from India
+            </th>
+            <th className="border border-primary-dark/20 px-4 py-4 text-center font-bold text-base" colSpan={4}>
+              Participants from Abroad
+            </th>
+          </tr>
+          <tr className="bg-gray-50 text-foreground border-b border-gray-200">
+            {indiaColumns.map((column) => (
+              <th key={`india-${column}`} className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-600 whitespace-pre-line text-sm">
+                {column}
+              </th>
+            ))}
+            {abroadColumns.map((column) => (
+              <th key={`abroad-${column}`} className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-600 whitespace-pre-line text-sm">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, idx) => (
+            <tr
+              key={row.category}
+              className={idx % 2 === 0 ? "bg-white" : "bg-gray-50/50"}
+            >
+              <td className="border border-gray-200 px-6 py-4 font-semibold text-gray-700 whitespace-pre-line">
+                {row.category}
+              </td>
+              {row.india.map((value, index) => (
+                <td
+                  key={`${row.category}-india-${index}`}
+                  className="border border-gray-200 px-4 py-4 text-center text-gray-600 font-medium"
+                >
+                  {value}
+                </td>
+              ))}
+              {row.abroad.map((value, index) => (
+                <td
+                  key={`${row.category}-abroad-${index}`}
+                  className="border border-gray-200 px-4 py-4 text-center text-gray-600 font-medium"
+                >
+                  {value}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 const bankDetails = [
   { label: "Account Name", value: "ARKA JAIN UNIVERSITY" },
@@ -80,70 +176,26 @@ export default function RegisterPage() {
 
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
-          {/* Registration Fees Section */}
+
+          {/* Early Bird Registration Fees Section */}
           <div className="mb-16">
             <SectionHeading
-              title="Registration Fees"
+              title="Early Bird Registration Fees"
               subtitle="At least one author per accepted paper must register to include the paper in the proceedings"
             />
-            <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-xs">
-              <table className="w-full min-w-[1100px] border-collapse text-sm">
-                <thead>
-                  <tr className="bg-primary text-white">
-                    <th className="border border-primary-dark/20 px-6 py-4 text-left font-bold text-base" rowSpan={2}>
-                      Category
-                    </th>
-                    <th className="border border-primary-dark/20 px-4 py-4 text-center font-bold text-base" colSpan={4}>
-                      Participants from India
-                    </th>
-                    <th className="border border-primary-dark/20 px-4 py-4 text-center font-bold text-base" colSpan={4}>
-                      Participants from Abroad
-                    </th>
-                  </tr>
-                  <tr className="bg-gray-50 text-foreground border-b border-gray-200">
-                    {indiaColumns.map((column) => (
-                      <th key={column} className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-600 whitespace-pre-line text-sm">
-                        {column}
-                      </th>
-                    ))}
-                    {abroadColumns.map((column) => (
-                      <th key={column} className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-600 whitespace-pre-line text-sm">
-                        {column}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {feeRows.map((row, idx) => (
-                    <tr
-                      key={row.category}
-                      className={idx % 2 === 0 ? "bg-white" : "bg-gray-50/50"}
-                    >
-                      <td className="border border-gray-200 px-6 py-4 font-semibold text-gray-700 whitespace-pre-line">
-                        {row.category}
-                      </td>
-                      {row.india.map((value, index) => (
-                        <td
-                          key={`${row.category}-india-${index}`}
-                          className="border border-gray-200 px-4 py-4 text-center text-gray-600 font-medium"
-                        >
-                          {value}
-                        </td>
-                      ))}
-                      {row.abroad.map((value, index) => (
-                        <td
-                          key={`${row.category}-abroad-${index}`}
-                          className="border border-gray-200 px-4 py-4 text-center text-gray-600 font-medium"
-                        >
-                          {value}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <RegistrationFeeTable rows={earlyBirdFeeRows} />
+            <p className="mt-3 text-xs text-gray-400 text-center sm:text-left">
+              * Note: All registration fees are inclusive of 18% GST.
+            </p>
+          </div>
+
+          {/* Standard Registration Fees Section */}
+          <div className="mb-16">
+            <SectionHeading
+              title="Standard Registration Fees"
+              subtitle="Revised JHICON-2027 registration fee structure (18% increase over the Early Bird registration fees)"
+            />
+            <RegistrationFeeTable rows={standardFeeRows} />
             <p className="mt-3 text-xs text-gray-400 text-center sm:text-left">
               * Note: All registration fees are inclusive of 18% GST.
             </p>
