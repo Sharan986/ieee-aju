@@ -190,7 +190,7 @@ export default function RegisterPage() {
           <div className="mb-16">
             <SectionHeading
               title="Standard Registration Fees"
-              subtitle="Revised JHICON-2027 registration fee structure"
+              subtitle="At least one author per accepted paper must register to include the paper in the proceedings"
             />
             <RegistrationFeeTable rows={standardFeeRows} />
           </div>
